@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fp8-block-scale-calibrator"
+version = "0.1.0"
+description = "Pure-Python per-tensor and block-wise FP8 E4M3/E5M2 quantization scale calibrator with amax percentile clipping, SQNR distortion measurement, and overflow risk reporting"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+fp8-block-scale-calibrator = "fp8_block_scale_calibrator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fp8_block_scale_calibrator*"]
